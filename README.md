@@ -67,23 +67,24 @@ Antigravity enforces **workspace containment** (`.agents/plugins/` and `.agents/
 To combine this global toolkit with formal `openspec/` SDD governance in larger team repositories using [`sdd-agentic-workflow`](https://github.com/allysson-assuncao/sdd-agentic-workflow):
 
 1. Keep `minimal-agentic-workflow` installed **globally** (`~/.gemini/config/plugins/minimal-agentic-workflow`).
-2. Add `sdd-agentic-workflow` **per repository** inside `.agents/plugins/` using `git subtree` (requires a clean working tree; every teammate receives the plugin automatically on `git clone` without `--recursive`):
+2. Add `sdd-agentic-workflow` **per repository** inside `.agents/plugins/` using core Git (`fetch` + `read-tree`, which works on every OS/Git installation without requiring the optional `git-subtree` contrib package; every teammate receives the plugin automatically on `git clone` without `--recursive`):
 
 ```bash
-git subtree add \
-  --prefix=.agents/plugins/sdd-agentic-workflow \
-  https://github.com/allysson-assuncao/sdd-agentic-workflow.git \
-  main --squash
+git fetch --depth=1 https://github.com/allysson-assuncao/sdd-agentic-workflow.git main
+git read-tree --prefix=.agents/plugins/sdd-agentic-workflow/ -u FETCH_HEAD
+git commit -m "chore(agents): add sdd-agentic-workflow workspace plugin"
 ```
 
-Pull future SDD plugin updates into a repository:
+Update the workspace SDD plugin later:
 
 ```bash
-git subtree pull \
-  --prefix=.agents/plugins/sdd-agentic-workflow \
-  https://github.com/allysson-assuncao/sdd-agentic-workflow.git \
-  main --squash
+git rm -rf .agents/plugins/sdd-agentic-workflow
+git fetch --depth=1 https://github.com/allysson-assuncao/sdd-agentic-workflow.git main
+git read-tree --prefix=.agents/plugins/sdd-agentic-workflow/ -u FETCH_HEAD
+git commit -m "chore(agents): update sdd-agentic-workflow workspace plugin"
 ```
+
+*(If your machine has `git-subtree` installed, `git subtree add/pull --prefix=.agents/plugins/sdd-agentic-workflow https://github.com/allysson-assuncao/sdd-agentic-workflow.git main --squash` achieves the same result.)*
 
 **Local-only opt-in (uncommitted):**
 
