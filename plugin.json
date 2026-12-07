@@ -3,7 +3,11 @@
   "displayName": "Minimal Agentic Workflow",
   "version": "1.0.0",
   "description": "Lightweight global development toolkit for Antigravity: scalable discovery, clean code, structured Git history, risk-focused audits, bug triage, session handoffs, and LLM artifact authoring without rigid workflow locks.",
-  "author": "Allysson",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Allysson",
+    "url": "https://github.com/allysson-assuncao"
+  },
   "repository": "https://github.com/allysson-assuncao/minimal-agentic-workflow",
   "suggestedPrompts": [
     "Investigate this scope, compare approaches, and align key decisions before coding",
