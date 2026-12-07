@@ -29,24 +29,24 @@ A lightweight, non-intrusive **global** plugin for Google Antigravity (IDE Stand
 | [`llm-authoring`](./skills/llm-authoring/SKILL.md) | Designs, refactors, and audits LLM-facing artifacts (`SKILL.md`, `AGENTS.md`, prompts) with canonical progressive-disclosure structure and clean delimiter hygiene. |
 | [`minimal-ui`](./skills/minimal-ui/SKILL.md) | Strictly opt-in monochrome borderless UI fallback; automatically ignored in projects with an existing design system and requires explicit user approval. |
 
-## Installation (Global)
+## Installation & Multi-Machine Maintenance (Global)
 
-Install `minimal-agentic-workflow` globally so it is available across all workspaces with minimal context footprint.
+Install `minimal-agentic-workflow` **globally** so it is active across all workspaces with minimal context footprint.
 
-### Option 1: Git Clone (Recommended for easy updates)
+### Option 1: Git Clone (Recommended for Multi-Machine Sync & Contributors)
 
 ```bash
 git clone https://github.com/allysson-assuncao/minimal-agentic-workflow.git ~/.gemini/config/plugins/minimal-agentic-workflow
 ```
 
-Update anytime across machines:
+Update anytime across machines in one command:
 
 ```bash
 git -C ~/.gemini/config/plugins/minimal-agentic-workflow pull
 agy plugin validate ~/.gemini/config/plugins/minimal-agentic-workflow --strict
 ```
 
-### Option 2: Antigravity CLI
+### Option 2: Antigravity CLI (Recommended for Team Consumers)
 
 ```bash
 agy plugin install https://github.com/allysson-assuncao/minimal-agentic-workflow
@@ -60,34 +60,60 @@ agy plugin enable minimal-agentic-workflow
 agy plugin disable minimal-agentic-workflow
 ```
 
-## Coexistence with Workspace Plugins (e.g., SDD)
+## Coexistence with Workspace Plugins (`sdd-agentic-workflow`)
 
-Antigravity enforces **workspace containment** (`.agents/plugins/` and `.agents/plugins.json` cannot load paths or symlinks outside the repository root), and global plugin toggles in `~/.gemini/config/config.json` apply machine-wide.
+Antigravity enforces **workspace containment** (`.agents/plugins/` and `.agents/plugins.json` cannot load paths or symlinks pointing outside the repository root), and global plugin toggles in `~/.gemini/config/config.json` apply machine-wide.
 
-To combine this global toolkit with project-specific governance (such as a workspace-scoped SDD plugin like `agentic-dev-workflow`):
+To combine this global toolkit with formal `openspec/` SDD governance in larger team repositories using [`sdd-agentic-workflow`](https://github.com/allysson-assuncao/sdd-agentic-workflow):
 
-1. Keep `minimal-agentic-workflow` installed **globally** (`~/.gemini/config/plugins/`).
-2. Add specialized workflow plugins **per repository** inside `.agents/plugins/` using `git subtree` so every teammate receives them automatically on `git clone`:
-
-```bash
-git subtree add --prefix=.agents/plugins/agentic-dev-workflow <sdd-plugin-repo-url> main --squash
-```
-
-Update a workspace subtree plugin later:
+1. Keep `minimal-agentic-workflow` installed **globally** (`~/.gemini/config/plugins/minimal-agentic-workflow`).
+2. Add `sdd-agentic-workflow` **per repository** inside `.agents/plugins/` using `git subtree` (requires a clean working tree; every teammate receives the plugin automatically on `git clone` without `--recursive`):
 
 ```bash
-git subtree pull --prefix=.agents/plugins/agentic-dev-workflow <sdd-plugin-repo-url> main --squash
+git subtree add \
+  --prefix=.agents/plugins/sdd-agentic-workflow \
+  https://github.com/allysson-assuncao/sdd-agentic-workflow.git \
+  main --squash
 ```
 
-All 9 skill names in `minimal-agentic-workflow` are intentionally disjoint from `sdd-*` skill names to prevent silent collisions.
+Pull future SDD plugin updates into a repository:
+
+```bash
+git subtree pull \
+  --prefix=.agents/plugins/sdd-agentic-workflow \
+  https://github.com/allysson-assuncao/sdd-agentic-workflow.git \
+  main --squash
+```
+
+**Local-only opt-in (uncommitted):**
+
+```bash
+mkdir -p .agents/plugins/sdd-agentic-workflow
+rsync -a --delete --exclude='.git' /path/to/sdd-agentic-workflow/ .agents/plugins/sdd-agentic-workflow/
+echo ".agents/plugins/sdd-agentic-workflow/" >> .git/info/exclude
+```
+
+**Migrating a repository away from `openspec/`:** remove `.agents/plugins/sdd-agentic-workflow/` in a commit. Global `minimal-agentic-workflow` continues operating across all other projects without side effects.
+
+All 9 skill names in `minimal-agentic-workflow` are strictly disjoint from `sdd-*` skill names (`sdd-init`, `sdd-spec-create`, `sdd-spec-validate`, `sdd-spec-status`, `sdd-spec-archive`) to prevent silent collisions.
+
+## Recommended Global User Rules Alignment
+
+Pair this plugin with lean, stack-agnostic user global rules focused on:
+- Strict fidelity (no hallucinated dependencies or file paths),
+- Proportional planning (plan before ambiguous/structural changes; allow small reversible edits directly),
+- Shift-left behavioral testing and defensive security (input validation, environment-injected secrets),
+- Your preferred chat response language while keeping LLM artifact files in English.
 
 ## Validation
 
-Validate the plugin strictly against Antigravity's native loader:
+Validate the plugin locally against Antigravity's native loader:
 
 ```bash
 agy plugin validate . --strict --json
 ```
+
+Pull requests and pushes to `main` also run automated structural, frontmatter, and collision checks via [`.github/workflows/validate.yml`](./.github/workflows/validate.yml).
 
 ## Attribution
 
