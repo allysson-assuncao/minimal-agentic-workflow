@@ -120,6 +120,13 @@ jobs:
                   errors.append(f"{sfile}: headings out of canonical order: {headings}")
               if len(lines) >= 100:
                   errors.append(f"{sfile}: exceeds 100-line ceiling ({len(lines)})")
+              for rel in re.findall(r"\]\((\./[^)]+)\)", body):
+                  if not (sdir / rel).exists():
+                      errors.append(f"{sfile}: broken relative link {rel}")
+              refs_dir = sdir / "references"
+              if refs_dir.is_dir():
+                  for rfile in sorted(refs_dir.glob("*.md")):
+                      check_llm_structure(rfile, rfile.read_text(encoding="utf-8").splitlines())
 
           if errors:
               for err in errors:
