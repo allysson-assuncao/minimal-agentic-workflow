@@ -27,7 +27,7 @@ A lightweight, non-intrusive **global** plugin for Google Antigravity (IDE Stand
 | [`session-handoff`](./skills/session-handoff/SKILL.md) | Compact IDE handoff artifacts (< 60 lines) for clean chat switches/forks and optional declarative English execution prompts. |
 | [`linguistic-economy`](./skills/linguistic-economy/SKILL.md) | Syntactic and lexical compression with 100% invariant parity across LLM artifacts and human-facing text. |
 | [`llm-authoring`](./skills/llm-authoring/SKILL.md) | Designs, refactors, and audits LLM-facing artifacts (`SKILL.md`, `AGENTS.md`, prompts) with canonical progressive-disclosure structure and clean delimiter hygiene. |
-| [`minimal-ui`](./skills/minimal-ui/SKILL.md) | Strictly opt-in monochrome borderless UI fallback; automatically ignored in projects with an existing design system and requires explicit user approval. |
+| [`ui-fundamentals`](./skills/ui-fundamentals/SKILL.md) | Universal UI principles (Gestalt grouping, hierarchy, cognitive load, semiotics, responsiveness, accessibility) without forcing a fixed aesthetic, with an opt-in monochrome token fallback in [`references/default-tokens.md`](./skills/ui-fundamentals/references/default-tokens.md). |
 
 ## Installation & Multi-Machine Maintenance (Global)
 
@@ -118,7 +118,7 @@ Pull requests and pushes to `main` also run automated structural, frontmatter, a
 
 ## Attribution
 
-Core patterns in `clean-code`, `git-workflow`, `linguistic-economy`, `llm-authoring`, and `minimal-ui` build upon and extend the open skill specifications published at [moimanu.github.io/skills](https://moimanu.github.io/skills/).
+Core patterns in `clean-code`, `git-workflow`, `linguistic-economy`, `llm-authoring`, and `ui-fundamentals` build upon and extend the open skill specifications published at [moimanu.github.io/skills](https://moimanu.github.io/skills/).
 
 ## License
 
